@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>To-Do List App</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    width:340px;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-top:0;
+}
+
+.inputRow{
+    display:flex;
+    gap:8px;
+}
+
+input{
+    flex:1;
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #aaa;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    background:#6366f1;
+}
+
+ul{
+    margin-top:15px;
+    padding:0;
+    list-style:none;
+}
+
+li{
+    background:#eef1ff;
+    margin-bottom:8px;
+    padding:8px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.actions button{
+    margin-left:6px;
+}
+
+.editBtn{
+    background:#10b981;
+}
+
+.deleteBtn{
+    background:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>To-Do List</h2>
+
+    <div class="inputRow">
+        <input id="taskInput" type="text" placeholder="Enter task">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+let editIndex = -1;
+
+function addTask(){
+    const input = document.getElementById("taskInput");
+    const text = input.value.trim();
+    if(text === "") return;
+
+    // ADD new task
+    if(editIndex === -1){
+        createTask(text);
+    } 
+    // EDIT existing task
+    else {
+        document.querySelectorAll("#taskList li span")[editIndex].innerText = text;
+        editIndex = -1;
+    }
+
+    input.value = "";
+}
+
+function createTask(text){
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.innerText = text;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    // EDIT BUTTON
+    const edit = document.createElement("button");
+    edit.innerText = "Edit";
+    edit.className = "editBtn";
+    edit.onclick = function(){
+        document.getElementById("taskInput").value = span.innerText;
+        editIndex = Array.from(document.querySelectorAll("#taskList li")).indexOf(li);
+    };
+
+    // DELETE BUTTON
+    const del = document.createElement("button");
+    del.innerText = "Delete";
+    del.className = "deleteBtn";
+    del.onclick = function(){
+        li.remove();
+    };
+
+    actions.appendChild(edit);
+    actions.appendChild(del);
+
+    li.appendChild(span);
+    li.appendChild(actions);
+
+    document.getElementById("taskList").appendChild(li);
+}
+</script>
+
+</body>
+</html>
